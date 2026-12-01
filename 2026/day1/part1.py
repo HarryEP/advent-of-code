@@ -32,7 +32,7 @@ def multiply_ids(a: int, b: int, c: int) -> int:
 
 
 if __name__ == "__main__":
-    data = read_file('2026/day1/sample1.txt')
+    data = read_file('2026/day1/input.txt')
     modes = []
 
     for i in range(3):
