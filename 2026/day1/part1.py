@@ -6,4 +6,5 @@ def read_file(file_name: str) -> list[str]:
 
 
 if __name__ == "__main__":
-    data = read_file('day2/main.txt')
+    data = read_file('2026/day1/sample1.txt')
+    print(data)
