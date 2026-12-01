@@ -6,29 +6,50 @@ def read_file(file_name: str) -> list[str]:
 
 
 def check_report(info: str) -> bool:
+    index = 0
     breakdown = info.split()
     current = 0
     higher = True
-    for index, level in enumerate(breakdown):
-        print(index, level)
+    length = len(breakdown)
+    edited = False
+
+    while index < length:
+        level = int(breakdown[index])
         if index == 0:
-            current = int(level)
-        if index == 1:
-            if int(level) < current:
+            current = level
+        elif index == 1:
+            if level < current:
                 higher = False
-        if index != 0:
-            if int(breakdown[index]) == int(breakdown[index-1]):
-                return False
+
+        if index > 0:
+            prev_level = int(breakdown[index - 1])
+            if level == prev_level:
+                if edited:
+                    return False
+                breakdown.pop(index)
+                edited = True
+                length -= 1
+                continue
             if higher:
-                if int(level) - current in [1, 2, 3]:
-                    current = int(level)
-                else:
-                    return False
+                if not (1 <= level - current <= 3):
+                    if edited:
+                        return False
+                    breakdown.pop(index)
+                    edited = True
+                    length -= 1
+                    continue
             else:
-                if current - int(level) in [1, 2, 3]:
-                    current = int(level)
-                else:
-                    return False
+                if not (1 <= current - level <= 3):
+                    if edited:
+                        return False
+                    breakdown.pop(index)
+                    edited = True
+                    length -= 1
+                    continue
+
+        current = level
+        index += 1
+
     return True
 
 
